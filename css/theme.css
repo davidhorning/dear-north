@@ -1,0 +1,168 @@
+/* Dear North - theme.css (owner: C). Palette, fonts, paper, sacks, motion helpers. Structure lives in layout.css. */
+
+:root {
+  --night: #1E2A3A;
+  --night-2: #2E4057;
+  --paper: #F6EFE0;
+  --paper-2: #EDE2CA;
+  --kraft: #C9A27A;
+  --kraft-dark: #8A6A4A;
+  --desk: #6B4A35;
+  --ink: #2B2A33;
+  --berry: #B23A3A;
+  --pine: #3E6B4F;
+  --frost-ink: #3D5A80;
+  --gold: #D9A441;
+  --snow: #FDFBF7;
+  --aurora: #7FD1B9;
+
+  /* extras used by art/ */
+  --fox: #C8622D;
+  --gold-dark: #A9761F;
+  --wood: #8B5E3C;
+  --wood-light: #A57A52;
+  --snow-shade: #D6E2EE;
+  --env-cream: #F3E8CF;
+  --env-blue: #DCE6EC;
+  --env-pink: #F1DAD3;
+  --env-mint: #DBE8DB;
+  --env-yellow: #F5E7B5;
+  --env-kraft: #D8BC94;
+  --ink-pencil: #5B5B68;
+  --ink-blue: #2F4FA0;
+  --ink-red-crayon: #C0392B;
+  --ink-green-crayon: #2E7D4F;
+  --ink-purple: #6A3D9A;
+
+  --font-ui: "Iowan Old Style", "Palatino", "Georgia", serif;
+  --font-hand: "Bradley Hand", "Noteworthy", "Chalkboard SE", "Segoe Print", "Comic Sans MS", cursive;
+  --font-type: "American Typewriter", "Courier New", monospace;
+
+  --shadow-paper: 0 2px 0 rgba(30, 42, 58, .18), 0 6px 14px rgba(30, 42, 58, .28);
+  --shadow-soft: 0 4px 14px rgba(30, 42, 58, .35);
+  --ease-paper: cubic-bezier(.2, 1.3, .4, 1);
+  --radius: 10px;
+}
+
+html, body {
+  background: var(--night);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+}
+
+/* ---- paper surfaces: grain made from layered gradients, no images ---- */
+.paper, .card {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(138, 106, 74, .10) 1px, transparent 1.4px),
+    radial-gradient(rgba(138, 106, 74, .07) 1px, transparent 1.4px),
+    linear-gradient(180deg, rgba(255, 255, 255, .35), rgba(237, 226, 202, .35));
+  background-size: 7px 7px, 11px 11px, 100% 100%;
+  background-position: 0 0, 3px 5px, 0 0;
+  border: 1.5px solid rgba(138, 106, 74, .45);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-paper);
+  color: var(--ink);
+}
+.paper-aged { background-color: var(--paper-2); }
+.paper-lined {
+  background-image: repeating-linear-gradient(180deg, transparent 0 27px, rgba(61, 90, 128, .25) 27px 28px);
+}
+.paper-torn { clip-path: polygon(0 3%, 6% 0, 14% 2%, 24% 0, 36% 2%, 50% 0, 64% 2%, 78% 0, 90% 2%, 100% 0, 100% 100%, 0 100%); }
+
+.hand { font-family: var(--font-hand); }
+.typed { font-family: var(--font-type); }
+.ink-pencil { color: var(--ink-pencil); }
+.ink-blue { color: var(--ink-blue); }
+.ink-red-crayon { color: var(--ink-red-crayon); }
+.ink-green-crayon { color: var(--ink-green-crayon); }
+.ink-purple { color: var(--ink-purple); }
+
+/* ---- buttons (low specificity so layout.css can override sizing) ---- */
+:where(.btn) {
+  font-family: var(--font-ui);
+  font-size: 18px;
+  font-weight: 700;
+  min-height: 48px;
+  padding: 10px 22px;
+  color: var(--paper);
+  background: linear-gradient(180deg, #c64a4a, var(--berry));
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  box-shadow: 0 3px 0 rgba(30, 42, 58, .6), 0 8px 14px rgba(30, 42, 58, .3);
+  cursor: pointer;
+  transition: transform .12s var(--ease-paper), box-shadow .12s;
+}
+:where(.btn:active) { transform: translateY(2px) scale(.98); box-shadow: 0 1px 0 rgba(30, 42, 58, .6); }
+:where(.btn.secondary) { color: var(--ink); background: linear-gradient(180deg, var(--paper), var(--paper-2)); }
+:where(.btn.pine) { background: linear-gradient(180deg, #4f805f, var(--pine)); }
+:where(.btn.gold) { color: var(--ink); background: linear-gradient(180deg, #e8b858, var(--gold)); }
+
+/* ---- sacks (the art/ SVG supplies the picture; these add feel) ---- */
+.sack { cursor: pointer; filter: drop-shadow(0 4px 4px rgba(30, 42, 58, .35)); transform-origin: 50% 100%; will-change: transform; }
+.sack[data-bin="north"] { --sack: var(--berry); }
+.sack[data-bin="town"] { --sack: var(--pine); }
+.sack[data-bin="away"] { --sack: var(--frost-ink); }
+.sack[data-bin="return"] { --sack: var(--kraft-dark); }
+.sack.hot { filter: drop-shadow(0 0 10px var(--gold)) drop-shadow(0 4px 4px rgba(30, 42, 58, .35)); transform: scale(1.06); }
+.sack.gulp { animation: dn-gulp .32s var(--ease-paper); }
+.sack.shake { animation: dn-shake .38s ease-in-out; }
+
+/* ---- hint bubble, notice text, warmth ---- */
+.hint-bubble {
+  font-family: var(--font-hand);
+  font-size: 17px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  padding: 8px 14px;
+  box-shadow: var(--shadow-soft);
+}
+.notice-text { font-family: var(--font-type); color: var(--ink); line-height: 1.25; }
+.wax-seal { filter: drop-shadow(0 2px 2px rgba(30, 42, 58, .4)); }
+.warm-glow { text-shadow: 0 0 14px rgba(217, 164, 65, .8); }
+
+/* ---- motion helpers ---- */
+@keyframes dn-gulp { 0% { transform: scale(1); } 30% { transform: scale(.9, 1.05); } 65% { transform: scale(1.05, .95); } 100% { transform: scale(1); } }
+@keyframes dn-shake { 0%, 100% { transform: translateX(0) rotate(0); } 20% { transform: translateX(-5px) rotate(-3deg); } 45% { transform: translateX(5px) rotate(3deg); } 70% { transform: translateX(-3px) rotate(-2deg); } }
+@keyframes dn-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-3deg); } 75% { transform: rotate(3deg); } }
+@keyframes dn-slide-in { from { transform: translateY(-40px) scale(.94) rotate(-2deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes dn-stamp-in { from { transform: scale(1.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes dn-pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes dn-glow { 0%, 100% { opacity: .85; } 50% { opacity: 1; } }
+@keyframes dn-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes dn-smoke { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-26px); opacity: 0; } }
+@keyframes dn-steam { 0%, 100% { opacity: .15; transform: translateY(0); } 50% { opacity: .55; transform: translateY(-3px); } }
+
+.anim-slide-in { animation: dn-slide-in .26s var(--ease-paper) both; }
+.anim-stamp-in { animation: dn-stamp-in .12s ease-out both; transform-origin: center; }
+.anim-pop { animation: dn-pop .3s var(--ease-paper) both; }
+.anim-wiggle { animation: dn-wiggle .3s ease-in-out; }
+
+/* classes used inside the generated SVG scenes */
+.dn-glow { animation: dn-glow 3.6s ease-in-out infinite; }
+.dn-twinkle { animation: dn-twinkle 3.2s ease-in-out infinite; }
+.dn-twinkle2 { animation: dn-twinkle 3.2s ease-in-out -1.6s infinite; }
+.dn-smoke { animation: dn-smoke 5s ease-out infinite; }
+.dn-steam { animation: dn-steam 3s ease-in-out infinite; }
+.dn-lamp { animation: dn-glow 5s ease-in-out infinite; }
+
+/* Reduce Motion: the engine sets either the class or the data attribute on <html>/<body>. */
+.reduce-motion .dn-glow, .reduce-motion .dn-twinkle, .reduce-motion .dn-twinkle2,
+.reduce-motion .dn-smoke, .reduce-motion .dn-steam, .reduce-motion .dn-lamp,
+[data-reduce-motion="1"] .dn-glow, [data-reduce-motion="1"] .dn-twinkle, [data-reduce-motion="1"] .dn-twinkle2,
+[data-reduce-motion="1"] .dn-smoke, [data-reduce-motion="1"] .dn-steam, [data-reduce-motion="1"] .dn-lamp,
+[data-reduce-motion="true"] .dn-glow, [data-reduce-motion="true"] .dn-twinkle, [data-reduce-motion="true"] .dn-twinkle2,
+[data-reduce-motion="true"] .dn-smoke, [data-reduce-motion="true"] .dn-steam, [data-reduce-motion="true"] .dn-lamp { animation: none; }
+.reduce-motion .dn-smoke, [data-reduce-motion="1"] .dn-smoke, [data-reduce-motion="true"] .dn-smoke { opacity: .25; }
+@media (prefers-reduced-motion: reduce) {
+  .dn-glow, .dn-twinkle, .dn-twinkle2, .dn-smoke, .dn-steam, .dn-lamp { animation: none; }
+}

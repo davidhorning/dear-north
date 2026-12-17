@@ -1,0 +1,41 @@
+// Pools for ordinary mail. Pure data. All names are invented and common.
+export const POOLS = {
+  townName: "Pinewick",
+  streets: ["Bell Street", "Mill Row", "Kiln Lane", "Chapel Hill", "Orchard Way", "Lighthouse Lane"],
+  closedStreet: "Lighthouse Lane",
+  awayTowns: ["Southhaven", "Marrow Bay", "Gullport", "Ashby Cross", "Fernley"],
+  firstNames: [
+    "Ada", "Bertie", "Cora", "Dennis", "Edie", "Fergus", "Greta", "Hugo", "Iris", "Jonah",
+    "Kit", "Lena", "Moss", "Nora", "Oswin", "Pru", "Quentin", "Rosa", "Silas", "Tilly",
+    "Una", "Viktor", "Wilf", "Xenia", "Yara", "Zeb", "Agnes", "Barney", "Dilys", "Mabel",
+  ],
+  surnames: [
+    "Fern", "Holm", "Baker", "Quill", "Thistle", "Marsh", "Larkin", "Pike", "Hobb", "Wick",
+    "Tallow", "Birch", "Crane", "Dunmore", "Ellery", "Finch", "Garrow", "Hale", "Ingram", "Juniper",
+    "Kettle", "Lund", "Merriweather", "Nettle", "Orme", "Pennant", "Rook", "Sorrel", "Tern", "Vale",
+  ],
+  postcardLines: [
+    "Wish you were here (it is warm!)",
+    "The sea is very big and very wet.",
+    "Ate three ice creams. Do not tell Mum.",
+    "Weather: sunny. Mood: sandy.",
+    "A seagull stole my lunch. We are not speaking.",
+    "Found a shell shaped like an ear. It is listening.",
+    "Hotel has a pool shaped like a bean.",
+    "Missing you and the snow. Mostly you.",
+    "Learned to say hello in four ways. Using all of them.",
+    "Please water the plant. The plant knows what it did.",
+    "Home on the 27th. Keep the kettle warm.",
+    "Got sunburnt on one knee only. Mysterious.",
+    "The donkey here is called Gerald and is not nice.",
+    "Sending sunshine in an envelope. Handle with care.",
+    "Do not worry about the cat. The cat is fine. The cat is on a boat.",
+    "Greetings from the other end of the map.",
+  ],
+  parcelLabels: [
+    "Knitting wool", "Spare boot", "Fruitcake (do not open)", "Lamp oil", "Dried apples",
+    "Seed packets", "A very small kettle", "Birthday socks", "Book of crosswords", "Jar of honey",
+    "Brass buttons", "Clock part, urgent", "Woollen hat", "Candles (fragile)", "Tea, loose",
+    "Spare teapot lid", "Two tins of shortbread", "Fishing line", "Paint, blue", "Mystery (ask Gran)",
+  ],
+};

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dear North - art gallery (throwaway)</title>
+<link rel="stylesheet" href="../css/theme.css">
+<style>
+  body { margin: 0; padding: 16px; background: var(--desk); overflow: auto; -webkit-user-select: auto; user-select: auto; }
+  h2 { color: var(--paper); font-family: var(--font-ui); margin: 28px 0 8px; border-bottom: 1px solid rgba(255,255,255,.2); }
+  .row { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-start; }
+  .cell { position: relative; }
+  .env { width: 300px; } .env2 { width: 150px; }
+  .stamp { width: 84px; } .pm { width: 170px; } .seal { width: 70px; } .sack { width: 100px; }
+  .doodle { width: 90px; background: var(--paper); border-radius: 8px; }
+  .paper { width: 220px; height: 320px; position: relative; overflow: hidden; }
+  .scene { width: 260px; height: 560px; border: 2px solid var(--ink); overflow: hidden; }
+  .scene svg { width: 100%; height: 100%; display: block; }
+  .notice { width: 260px; }
+  .snowy { position: absolute; inset: 0; }
+  button { font: 700 15px var(--font-ui); padding: 10px 14px; margin: 3px; border-radius: 10px; border: 2px solid var(--ink); background: var(--gold); cursor: pointer; }
+  canvas.snow { width: 260px; height: 400px; background: var(--night); border: 2px solid var(--ink); }
+  .cap { color: var(--paper); font: 12px var(--font-type); opacity: .8; }
+</style>
+</head>
+<body>
+<div id="defs"></div>
+<h1 style="color:var(--paper);font-family:var(--font-ui)">Dear North - art gallery</h1>
+<div id="out"></div>
+<script type="module">
+import * as art from "../art/index.js";
+import { audio } from "../audio/index.js";
+
+document.getElementById("defs").innerHTML = art.filterDefsSVG();
+const out = document.getElementById("out");
+const sec = (title, html) => { out.insertAdjacentHTML("beforeend", `<h2>${title}</h2><div class="row">${html}</div>`); };
+
+const towns = ["Pinewick", "Southhaven", "Marrow Bay", "Gullport", "Ashby Cross", "Fernley"];
+const streets = ["Bell Street", "Mill Row", "Kiln Lane", "Lighthouse Lane", "Orchard Way"];
+const names = ["Ada Fern", "Bo Tamsin Holloway", "Ines Marsh", "Mr. P. Quill", "Wren Oakes"];
+const mk = (i, kind, extra = {}) => ({
+  id: "g" + i, kind, seed: 1000 + i * 7919,
+  to: { name: names[i % 5], street: streets[i % 5], town: towns[i % 6] },
+  from: { name: ["R. Holm", "T. Ibbs", "J. Lark"][i % 3], town: towns[(i + 2) % 6] },
+  stamps: [{ motif: ["fox", "tree", "star", "owl"][i % 4], value: 1 }], weightKg: null, postmarked: false, snow: 0, ...extra,
+});
+
+let h = "";
+for (let i = 0; i < 6; i++) h += `<div class="cell"><div class="env">${art.envelopeSVG(mk(i, "letter", { postmarked: i % 2 === 1 }))}</div><div class="cap">letter seed ${i}${i % 2 ? " +postmark" : ""}</div></div>`;
+sec("Envelope: letter", h);
+
+h = "";
+for (let i = 0; i < 6; i++) h += `<div class="cell"><div class="env">${art.envelopeSVG(mk(i + 10, "santa", { stamps: i % 2 ? [] : [{ motif: "star", value: 1 }], from: { name: ["Mira", "Tomas", "Otto", "Pip", "Nell", "Jo"][i], town: "Pinewick" }, to: { name: "Santa", street: "", town: "North Pole" } }))}</div><div class="cap">santa ${i}</div></div>`;
+sec("Envelope: Santa", h);
+
+h = "";
+for (let i = 0; i < 3; i++) h += `<div class="cell"><div class="env">${art.envelopeSVG(mk(i + 20, "reply", { stamps: [{ motif: "star", value: 1 }], postmarked: i === 1 }))}</div><div class="cap">reply ${i}</div></div>`;
+for (let i = 0; i < 3; i++) h += `<div class="cell"><div class="env">${art.envelopeSVG(mk(i + 30, "postcard", { stamps: [{ motif: "fox", value: 1 }], postmarked: i === 2 }))}</div><div class="cap">postcard ${i}</div></div>`;
+sec("Reply + Postcards", h);
+
+h = "";
+for (let i = 0; i < 4; i++) h += `<div class="cell"><div class="env">${art.parcelSVG(mk(i + 40, "parcel", { weightKg: [0.6, 1.4, 2.2, 0.9][i], stamps: i % 2 ? [{ motif: "fox", value: 1 }, { motif: "tree", value: 1 }] : [{ motif: "star", value: 2 }], postmarked: i === 3 }))}</div><div class="cap">parcel ${i}</div></div>`;
+sec("Parcels", h);
+
+h = `<div class="cell"><div class="env2">${art.envelopeSVG(mk(3, "letter"))}</div><div class="cap">150px letter</div></div>`
+  + `<div class="cell"><div class="env2">${art.envelopeSVG(mk(14, "santa", { stamps: [] }))}</div><div class="cap">150px santa</div></div>`
+  + `<div class="cell"><div class="env2">${art.parcelSVG(mk(1, "parcel", { weightKg: 1.4 }))}</div><div class="cap">150px parcel</div></div>`;
+for (const lv of [1, 2]) h += `<div class="cell"><div class="env" style="position:relative">${art.envelopeSVG(mk(5, "letter"))}<div class="snowy">${art.snowOverlaySVG(lv)}</div></div><div class="cap">snow level ${lv}</div></div>`;
+sec("Phone size + snow overlay", h);
+
+h = "";
+for (const m of ["fox", "tree", "star", "owl"]) h += `<div class="cell"><div class="stamp">${art.stampSVG(m, { value: m === "owl" ? 1 : 2 })}</div><div class="cap">${m}</div></div>`;
+h += `<div class="cell"><div class="stamp">${art.stampSVG("fox", { retired: true })}</div><div class="cap">fox retired</div></div>`;
+for (let i = 0; i < 3; i++) h += `<div class="cell"><div class="pm" style="background:var(--paper)">${art.postmarkSVG({ town: towns[i], date: ["17 DEC", "03 DEC", "24 DEC"][i], rotate: i * 8 - 8 })}</div></div>`;
+for (const f of [true, false]) h += `<div class="cell"><div class="seal">${art.waxSealSVG({ filled: f })}</div></div>`;
+h += `<div class="cell"><div class="seal">${art.waxSealSVG({ color: "gold" })}</div><div class="cap">gold</div></div>`;
+sec("Stamps, postmarks, seals", h);
+
+h = "";
+for (const [b, l] of [["north", "Up North"], ["town", "Pinewick"], ["away", "Away"], ["return", "Return to Sender"]]) h += `<div class="cell"><div class="sack">${art.sackSVG(b, { label: l })}</div><div class="cap">${b}</div></div>`;
+h += `<div class="cell"><div class="sack">${art.sackSVG("north", { label: "Up North", closed: true })}</div><div class="cap">closed</div></div>`;
+h += `<div class="cell"><div class="notice">${art.noticeBoardSVG()}</div><div class="cap">notice board</div></div>`;
+sec("Sacks + notice board", h);
+
+h = "";
+art.DOODLES.forEach((d) => { h += `<div class="cell"><div class="doodle">${art.doodleSVG(d, "var(--ink-blue)")}</div><div class="cap">${d}</div></div>`; });
+sec("Doodles", h);
+
+h = "";
+[["lined", "red-crayon", "lamp"], ["squared", "blue", "dog"], ["plain", "green-crayon", "heart"], ["notebook", "purple", "sledge"], ["lined", "pencil", null]].forEach(([p, ink, d], i) => {
+  h += `<div class="cell"><div class="paper">${art.letterPaperSVG({ id: "L0" + i, paper: p, ink, doodle: d })}<div style="position:absolute;inset:18px 14px 14px 52px;font:20px var(--font-hand);color:var(--ink-${ink === 'pencil' ? 'pencil' : ink})">Dear Santa, my grandad keeps the light at the end of our lane...</div></div><div class="cap">${p}/${ink}</div></div>`;
+});
+sec("Letter paper", h);
+
+h = [["desk", art.deskBackgroundSVG()], ["title", art.titleSceneSVG()], ["ending", art.endingSceneSVG()]]
+  .map(([n, s]) => `<div class="cell"><div class="scene">${s}</div><div class="cap">${n}</div></div>`).join("");
+h += `<div class="cell"><div class="scene" style="width:260px;height:260px">${art.iconSVG()}</div><div class="cap">icon</div></div>`;
+sec("Scenes", h);
+
+sec("Snow + aurora (canvas)", `<div class="cell"><canvas class="snow" id="sn"></canvas><div><button id="au">Toggle aurora</button><button id="st">Stop snow</button></div></div>`);
+let snow = art.startSnow(document.getElementById("sn"), { density: 60, aurora: true });
+let aOn = true;
+document.getElementById("au").onclick = () => { aOn = !aOn; snow.setAurora(aOn); };
+document.getElementById("st").onclick = () => { snow.stop(); };
+
+let b = "";
+for (const n of ["paper", "drop", "stamp", "wrong", "open", "bell", "sleigh", "brush"]) b += `<button data-s="${n}">${n}</button>`;
+b += `<button id="mute">Mute: off</button><button id="mus">Music: on</button>`;
+sec("Audio (first click unlocks)", `<div>${b}</div>`);
+out.addEventListener("click", (e) => {
+  const t = e.target;
+  if (t.dataset && t.dataset.s) { audio.unlock(); audio.play(t.dataset.s); }
+  if (t.id === "mute") { audio.unlock(); audio.setMuted(!audio.isMuted()); t.textContent = "Mute: " + (audio.isMuted() ? "on" : "off"); }
+  if (t.id === "mus") { audio.unlock(); t.dataset.on = t.dataset.on === "0" ? "1" : "0"; audio.setMusic(t.dataset.on === "1"); t.textContent = "Music: " + (t.dataset.on === "1" ? "on" : "off"); }
+});
+window.__gallery = { art, audio };
+</script>
+</body>
+</html>

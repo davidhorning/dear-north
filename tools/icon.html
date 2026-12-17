@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dear North - icon export (dev tool)</title>
+<link rel="stylesheet" href="../css/theme.css">
+<style>
+  body { margin: 0; padding: 24px; background: #12161e; color: #F6EFE0; font-family: var(--font-ui); text-align: center; }
+  #preview { width: 320px; height: 320px; display: block; margin: 16px auto; box-shadow: 0 6px 24px rgba(0,0,0,.5); }
+  button { font: 700 18px var(--font-ui); padding: 12px 22px; border-radius: 12px; border: 2px solid #2B2A33; background: #D9A441; color: #2B2A33; cursor: pointer; }
+  p { opacity: .7; max-width: 520px; margin: 12px auto; }
+</style>
+</head>
+<body>
+<h1>Dear North - app icon</h1>
+<img id="preview" alt="icon preview">
+<button id="dl">Download icon-1024.png</button>
+<p id="info">Rendering...</p>
+<canvas id="c" width="1024" height="1024" hidden></canvas>
+<script type="module">
+import { iconSVG } from "../art/index.js";
+
+// An SVG used as an <img> cannot see page CSS variables, so substitute them first.
+function resolveVars(svg) {
+  const cs = getComputedStyle(document.documentElement);
+  return svg.replace(/var\((--[\w-]+)\s*(?:,\s*([^)]+))?\)/g, (m, name, fb) => (cs.getPropertyValue(name).trim() || fb || "#000"));
+}
+
+const svg = resolveVars(iconSVG());
+const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+const img = new Image();
+const canvas = document.getElementById("c");
+img.onload = () => {
+  const ctx = canvas.getContext("2d", { alpha: false });
+  ctx.fillStyle = "#1E2A3A"; ctx.fillRect(0, 0, 1024, 1024); // guarantees no transparency
+  ctx.drawImage(img, 0, 0, 1024, 1024);
+  document.getElementById("preview").src = canvas.toDataURL("image/png");
+  document.getElementById("info").textContent = "1024 x 1024, opaque, square corners (iOS applies the mask).";
+  document.getElementById("dl").onclick = () => canvas.toBlob((b) => {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "icon-1024.png";
+    document.body.appendChild(a); a.click(); a.remove();
+  }, "image/png");
+};
+img.onerror = () => { document.getElementById("info").textContent = "Could not render the icon SVG."; };
+img.src = url;
+</script>
+</body>
+</html>
